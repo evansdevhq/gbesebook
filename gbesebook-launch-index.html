@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="GbeseBook — no debt forgotten. Download the free Android app: record who owes you, track part payments, and remind customers on WhatsApp.">
+<link rel="icon" href="data:,">
+<title>GbeseBook — No Debt Forgotten</title>
+<style>
+  :root{
+    --bg:#f4f6f1;
+    --surface:#ffffff;
+    --ink:#14231a;
+    --muted:#526357;
+    --green:#0b6b3a;
+    --green-dark:#074d29;
+    --green-soft:#e3f2e7;
+    --yellow:#ffc61a;
+    --yellow-ink:#3a2b00;
+    --red:#c62828;
+    --red-soft:#fdecec;
+    --line:#d8e2d9;
+    --rule:#e7eee8;
+    --shadow:0 18px 40px rgba(7,77,41,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1711;
+      --surface:#16241b;
+      --ink:#f0f6f1;
+      --muted:#b3c4b7;
+      --green:#2fbf71;
+      --green-dark:#0b6b3a;
+      --green-soft:#1b3525;
+      --yellow:#ffc61a;
+      --yellow-ink:#2b2000;
+      --red:#ff8a80;
+      --red-soft:#3a1d1d;
+      --line:#2b4032;
+      --rule:#22362a;
+      --shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  /* Top bar */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.15rem;letter-spacing:-.02em;min-height:48px}
+  .book-mark{
+    width:40px;height:40px;flex:0 0 40px;border-radius:9px;
+    background:var(--green-dark);color:#fff;
+    display:grid;place-items:center;font-size:1.15rem;font-weight:900;
+    border-left:6px solid var(--yellow);
+  }
+  .brand small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:54px;padding:13px 22px;border-radius:14px;
+    font-weight:800;font-size:1rem;text-decoration:none;text-align:center;
+    border:2px solid transparent;cursor:pointer;
+  }
+  .btn-wa{background:#128c4a;color:#fff}
+  .btn-wa:active{background:#0b6b3a}
+  .btn-yellow{background:var(--yellow);color:var(--yellow-ink)}
+  .btn-app{background:var(--yellow);color:var(--yellow-ink);font-size:1.08rem}
+  .btn-app:active{filter:brightness(.94)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .cta-row .btn{flex:1 1 240px}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-small{min-height:48px;padding:10px 16px;font-size:.95rem}
+  .wa-icon{width:22px;height:22px;flex:0 0 22px}
+  .btn-download{background:var(--yellow);color:var(--yellow-ink);font-size:1.12rem;min-height:60px}
+  .btn-download:active{filter:brightness(.94)}
+  .final .btn-download{background:var(--green-dark);color:#fff}
+  .browser-link{display:inline-flex;align-items:center;min-height:48px;font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+  @media (prefers-color-scheme: dark){ .browser-link{color:#8fe3b1} }
+  .final .browser-link{color:var(--yellow-ink)}
+  .price-card .browser-link{justify-content:center}
+  .iphone-note{background:var(--green-soft);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0 0;font-weight:700}
+  .iphone-note a{color:var(--green);font-weight:900}
+  @media (prefers-color-scheme: dark){ .iphone-note a{color:#8fe3b1} }
+
+  /* Hero */
+  .hero{padding-top:38px;padding-bottom:30px}
+  .hero-grid{display:grid;gap:30px}
+  @media(min-width:860px){
+    .hero{padding-top:64px;padding-bottom:48px}
+    .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;gap:44px}
+  }
+  .eyebrow{
+    display:inline-block;background:var(--green-soft);color:var(--green-dark);
+    font-weight:800;font-size:.85rem;padding:7px 12px;border-radius:999px;margin:0 0 16px;
+  }
+  @media (prefers-color-scheme: dark){ .eyebrow{color:#8fe3b1} }
+  h1{font-size:clamp(2.5rem,8vw,4.4rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px}
+  h1 .hl{color:var(--green)}
+  .lede{font-size:1.18rem;color:var(--muted);margin:0 0 14px;max-width:34em}
+  .lede strong{color:var(--ink)}
+  .pain{font-size:1.05rem;font-weight:700;margin:0 0 26px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-ctas .btn{flex:1 1 200px}
+  .hero-note{color:var(--muted);font-size:.94rem;margin:14px 0 0}
+
+  /* Sample book */
+  .book{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .book-head{background:var(--green-dark);color:#fff;padding:18px 20px}
+  .book-head .label{font-size:.82rem;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
+  .book-head .total{font-size:2.15rem;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+  .book-head .sub{opacity:.9;font-size:.94rem}
+  .book-stats{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+  .stat{padding:14px 20px}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat .n{font-size:1.35rem;font-weight:900}
+  .stat .t{color:var(--muted);font-size:.88rem}
+  .stat.overdue .n{color:var(--red)}
+  .rows{list-style:none;margin:0;padding:6px 0}
+  .rows li{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 20px;border-bottom:1px solid var(--rule);
+  }
+  .rows li:last-child{border-bottom:0}
+  .who{font-weight:800}
+  .what{color:var(--muted);font-size:.9rem}
+  .amt{text-align:right;font-weight:900;white-space:nowrap}
+  .tag{display:inline-block;font-size:.74rem;font-weight:800;padding:3px 8px;border-radius:999px;margin-top:2px}
+  .tag-red{background:var(--red-soft);color:var(--red)}
+  .tag-green{background:var(--green-soft);color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){ .tag-green{color:#8fe3b1} }
+  .tag-yellow{background:#fff3c4;color:#6b5200}
+  @media (prefers-color-scheme: dark){ .tag-yellow{background:#3d340f;color:#ffd95e} }
+  .book-foot{padding:14px 20px;background:var(--green-soft);font-size:.92rem;font-weight:700}
+  .sample-note{text-align:center;color:var(--muted);font-size:.85rem;margin:10px 0 0}
+
+  section{padding:38px 0}
+  h2{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.03em;line-height:1.12;margin:0 0 10px}
+  .section-lede{color:var(--muted);font-size:1.06rem;margin:0 0 26px;max-width:42em}
+
+  /* Steps */
+  .steps{display:grid;gap:14px}
+  @media(min-width:760px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step-num{
+    width:44px;height:44px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);
+    display:grid;place-items:center;font-weight:900;font-size:1.2rem;margin-bottom:14px;
+  }
+  .step h3{margin:0 0 8px;font-size:1.18rem}
+  .step p{margin:0;color:var(--muted)}
+
+  /* Features */
+  .features{display:grid;gap:14px}
+  @media(min-width:700px){ .features{grid-template-columns:1fr 1fr} }
+  @media(min-width:980px){ .features{grid-template-columns:repeat(3,1fr)} }
+  .feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .feature .icon{font-size:1.7rem;line-height:1;margin-bottom:12px}
+  .feature h3{margin:0 0 8px;font-size:1.12rem}
+  .feature p{margin:0;color:var(--muted)}
+
+  /* Reminder centre */
+  .reminder{
+    background:var(--green-dark);color:#fff;border-radius:26px;padding:30px 24px;
+  }
+  @media(min-width:860px){ .reminder{padding:44px} }
+  .reminder h2{color:#fff}
+  .reminder .section-lede{color:#d6ecdd}
+  .reminder-grid{display:grid;gap:26px}
+  @media(min-width:860px){ .reminder-grid{grid-template-columns:1fr 1fr;align-items:center} }
+  .reminder ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .reminder li{display:flex;gap:11px;font-size:1.03rem}
+  .tick{
+    flex:0 0 26px;width:26px;height:26px;border-radius:50%;
+    background:var(--yellow);color:var(--yellow-ink);
+    display:grid;place-items:center;font-weight:900;font-size:.9rem;margin-top:2px;
+  }
+  .msg-card{background:#fff;color:#14231a;border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .msg-card .from{font-size:.82rem;font-weight:800;color:#526357;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+  .msg-bubble{background:#e7f6ec;border-radius:4px 16px 16px 16px;padding:15px 16px;font-size:1rem}
+  .msg-card .btn{width:100%;margin-top:16px}
+  .msg-note{font-size:.9rem;color:#526357;margin:12px 0 0;text-align:center}
+
+  /* Who */
+  .who-grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  @media(min-width:860px){ .who-grid{grid-template-columns:repeat(3,1fr)} }
+  .who-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:18px;font-weight:800;display:flex;gap:11px;align-items:center;min-height:64px;
+  }
+  .who-item span{font-size:1.45rem}
+
+  /* Pricing + download */
+  .price-card{
+    background:var(--surface);border:2px solid var(--green);border-radius:26px;
+    padding:30px 24px;text-align:center;box-shadow:var(--shadow);
+    max-width:620px;margin:0 auto;
+  }
+  .price-card .trial{font-weight:900;color:var(--green);font-size:1.15rem;margin:0}
+  .price{font-size:3rem;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:8px 0 4px}
+  .price small{font-size:1.05rem;color:var(--muted);font-weight:700;letter-spacing:0}
+  .price-card ul{list-style:none;margin:20px auto 24px;padding:0;text-align:left;display:grid;gap:10px;max-width:380px}
+  .price-card li{display:flex;gap:10px}
+  .price-card li::before{content:"✓";font-weight:900;color:var(--green)}
+  .price-card .btn{width:100%}
+  .price-card .btn + .btn{margin-top:12px}
+
+  .install-steps{display:grid;gap:14px}
+  @media(min-width:640px){ .install-steps{grid-template-columns:1fr 1fr} }
+  @media(min-width:980px){ .install-steps{grid-template-columns:repeat(4,1fr)} }
+  .install{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .install h3{margin:0 0 8px;font-size:1.12rem}
+  .install p{margin:0;color:var(--muted)}
+  .install .big{font-size:1.9rem;margin-bottom:10px}
+
+  /* FAQ */
+  details{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    margin-bottom:12px;overflow:hidden;
+  }
+  summary{
+    cursor:pointer;font-weight:800;font-size:1.05rem;
+    padding:18px 20px;min-height:56px;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;font-weight:900;color:var(--green);flex:0 0 auto}
+  details[open] summary::after{content:"–"}
+  details p{margin:0;padding:0 20px 20px;color:var(--muted)}
+
+  /* Final CTA */
+  .final{
+    background:var(--yellow);color:var(--yellow-ink);border-radius:26px;
+    padding:36px 24px;text-align:center;
+  }
+  .final h2{color:var(--yellow-ink)}
+  .final p{font-size:1.1rem;margin:0 auto 24px;max-width:34em}
+  .final .btn{min-width:min(100%,340px)}
+  .final .btn-app{background:var(--green-dark);color:#fff}
+  .final .cta-row{justify-content:center;max-width:720px;margin:0 auto}
+
+  footer{padding:34px 0 10px;text-align:center;color:var(--muted)}
+  footer .fname{font-weight:900;color:var(--ink);font-size:1.1rem}
+  footer p{margin:6px 0}
+
+  /* Sticky bottom CTA (phones) */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:var(--bg);border-top:1px solid var(--line);
+  }
+  .sticky-cta .btn{width:100%;min-height:56px;font-size:1.05rem}
+  @media(min-width:860px){
+    .sticky-cta{display:none}
+    body{padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="GbeseBook home">
+      <span class="book-mark" aria-hidden="true">G</span>
+      <span>GbeseBook<small>no debt forgotten</small></span>
+    </a>
+    <a class="btn btn-download btn-small" href="https://evansdevhq.github.io/gbesebook-app/GbeseBook.apk" download>⬇ Download App — free</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">🎉 Completely free for now — for traders &amp; small shop owners</p>
+        <h1>GbeseBook —<br><span class="hl">no debt forgotten.</span></h1>
+        <p class="lede">Record <strong>who owes you</strong>, track <strong>part payments</strong>, and remind them on <strong>WhatsApp</strong> — all from your phone.</p>
+        <p class="pain">No more lost notebook. No more “I no owe you” arguments.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-download" href="https://evansdevhq.github.io/gbesebook-app/GbeseBook.apk" download>⬇ Download GbeseBook App — free</a>
+          <a class="btn btn-wa" href="https://wa.me/2349039950429?text=Hello%2C%20I%20am%20testing%20GbeseBook%20and%20I%20need%20help%20%2F%20I%20have%20feedback.">
+            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            WhatsApp us for help / feedback
+          </a>
+        </div>
+        <p class="hero-note"><strong>Completely free for now</strong> while traders test it — no payment, all features open. Tap Download and the app file (only about 90KB) comes straight to your Android phone — no Play Store, no add-to-home-screen.</p>
+        <p style="margin:4px 0 0"><a class="browser-link" href="https://evansdevhq.github.io/gbesebook-app/">No download? Open GbeseBook in your browser →</a></p>
+      </div>
+
+      <div>
+        <div class="book" aria-label="Example GbeseBook dashboard">
+          <div class="book-head">
+            <div class="label">Total money owed to you</div>
+            <div class="total">₦184,500</div>
+            <div class="sub">12 customers owing</div>
+          </div>
+          <div class="book-stats">
+            <div class="stat overdue"><div class="n">₦62,000</div><div class="t">Overdue — 4 people</div></div>
+            <div class="stat"><div class="n">₦25,000</div><div class="t">Collected today</div></div>
+          </div>
+          <ul class="rows">
+            <li>
+              <div><div class="who">Mama Nkechi</div><div class="what">Rice &amp; oil · due 3 days ago</div></div>
+              <div class="amt">₦18,500<br><span class="tag tag-red">OVERDUE</span></div>
+            </li>
+            <li>
+              <div><div class="who">Brother Tunde</div><div class="what">Cement · paid ₦20,000 of ₦45,000</div></div>
+              <div class="amt">₦25,000<br><span class="tag tag-yellow">PART-PAID</span></div>
+            </li>
+            <li>
+              <div><div class="who">Aunty Blessing</div><div class="what">Provisions · due Friday</div></div>
+              <div class="amt">₦9,750<br><span class="tag tag-green">ON TIME</span></div>
+            </li>
+          </ul>
+          <div class="book-foot">🔔 4 reminders ready to send today</div>
+        </div>
+        <p class="sample-note">Example book — yours will carry your own customers.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="section-lede">Simple like your paper book — but this one no fit lost, and e dey remind you by itself.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Record the debt</h3>
+          <p>Customer takes goods on credit? Enter their name, WhatsApp number, what they took, the amount and the date they promise to pay.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Track every payment</h3>
+          <p>When they pay small-small, record it. GbeseBook reduces the balance by itself and keeps the full history.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Remind on WhatsApp</h3>
+          <p>When payment is due, GbeseBook prepares a polite reminder with their balance. You tap once — it opens in WhatsApp, ready to send.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="wrap">
+      <h2>Everything your credit book should do</h2>
+      <p class="section-lede">Built for real shop life: fast to open, big buttons, easy to read — even on a basic phone.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="icon" aria-hidden="true">📒</div>
+          <h3>Dashboard of total owed</h3>
+          <p>Open GbeseBook and see at once: total money outside, how many people are owing, and what you collected today.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">🔴</div>
+          <h3>Overdue debts in red</h3>
+          <p>Anybody wey don pass their due date shows in red, so you know who to follow up first — no guessing.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">💵</div>
+          <h3>Part payments</h3>
+          <p>Record each small payment as it comes. The balance updates itself, and you can see every payment they have made.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">🔔</div>
+          <h3>Reminder Centre</h3>
+          <p>Due and overdue reminders are prepared for you automatically. One tap opens WhatsApp with the message already written.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">🔎</div>
+          <h3>Search anybody fast</h3>
+          <p>Customer stand for your front dey ask “how much I dey owe?” Type their name — answer don show.</p>
+        </div>
+        <div class="feature">
+          <div class="icon" aria-hidden="true">💾</div>
+          <h3>Backup &amp; export</h3>
+          <p>Download a backup copy of your whole book and keep it safe, so your records no go lost with your phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REMINDER CENTRE -->
+  <section>
+    <div class="wrap">
+      <div class="reminder">
+        <div class="reminder-grid">
+          <div>
+            <h2>The Reminder Centre does the chasing for you</h2>
+            <p class="section-lede">You no need to remember who suppose pay today. GbeseBook checks your book and prepares every due and overdue reminder by itself.</p>
+            <ul>
+              <li><span class="tick">✓</span><span>Due-today and overdue customers gathered in one place</span></li>
+              <li><span class="tick">✓</span><span>Polite message written for you, with their correct balance</span></li>
+              <li><span class="tick">✓</span><span>One tap opens WhatsApp — you just press Send</span></li>
+              <li><span class="tick">✓</span><span>You stay in control: nothing sends without your tap</span></li>
+            </ul>
+          </div>
+          <div class="msg-card">
+            <div class="from">Reminder ready · Mama Nkechi</div>
+            <div class="msg-bubble">
+              Good afternoon Mama Nkechi 🙏<br><br>
+              This is a gentle reminder from our shop. Your balance for the rice &amp; oil is <strong>₦18,500</strong>, and it was due 3 days ago.<br><br>
+              Please help us clear it when you can. Thank you for your patronage!
+            </div>
+            <a class="btn btn-download" href="https://evansdevhq.github.io/gbesebook-app/GbeseBook.apk" download>⬇ Download GbeseBook App — free</a>
+            <p class="msg-note">Example message — yours carries your shop name.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT IS FOR -->
+  <section>
+    <div class="wrap">
+      <h2>Who is GbeseBook for?</h2>
+      <p class="section-lede">Anybody wey dey sell on credit and don tire to dey chase notebook and memory.</p>
+      <div class="who-grid">
+        <div class="who-item"><span aria-hidden="true">🧺</span> Market traders</div>
+        <div class="who-item"><span aria-hidden="true">🏪</span> Provision stores</div>
+        <div class="who-item"><span aria-hidden="true">👗</span> Boutiques</div>
+        <div class="who-item"><span aria-hidden="true">🍲</span> Food vendors</div>
+        <div class="who-item"><span aria-hidden="true">💊</span> Pharmacies</div>
+        <div class="who-item"><span aria-hidden="true">🧱</span> Building-material sellers</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE FOR NOW -->
+  <section id="pricing">
+    <div class="wrap">
+      <h2 style="text-align:center">GbeseBook is free for now 🎉</h2>
+      <p class="section-lede" style="text-align:center;margin-left:auto;margin-right:auto">While traders are testing GbeseBook, everything is open — no payment, no card, no wahala. Use it, test-run it, and tell us what to improve.</p>
+      <div class="price-card">
+        <p class="trial">Completely free while traders test it</p>
+        <div class="price">FREE<small> — no payment for now</small></div>
+        <ul>
+          <li>Unlimited customers and debts</li>
+          <li>Dashboard, overdue alerts &amp; part payments</li>
+          <li>Reminder Centre with WhatsApp reminders</li>
+          <li>Search, backup &amp; export</li>
+          <li>Help to set it up on your phone</li>
+          <li>All features open — nothing locked</li>
+        </ul>
+        <a class="btn btn-download" href="https://evansdevhq.github.io/gbesebook-app/GbeseBook.apk" download>⬇ Download GbeseBook App — free</a>
+        <a class="btn btn-wa" href="https://wa.me/2349039950429?text=Hello%2C%20I%20am%20testing%20GbeseBook%20and%20I%20need%20help%20%2F%20I%20have%20feedback.">WhatsApp us for help / feedback</a>
+        <p style="margin:8px 0 0"><a class="browser-link" href="https://evansdevhq.github.io/gbesebook-app/">Or open GbeseBook in your browser →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD / INSTALL -->
+  <section id="get">
+    <div class="wrap">
+      <h2>Download GbeseBook on your phone</h2>
+      <p class="section-lede">One tap and the app downloads directly to your Android phone — only about 90KB, completely free for now, no Play Store and no add-to-home-screen wahala.</p>
+      <div class="install-steps">
+        <div class="install">
+          <div class="big" aria-hidden="true">⬇️</div>
+          <h3>1. Tap Download</h3>
+          <p>Tap the yellow “Download GbeseBook App” button. The app file downloads straight to your phone in seconds.</p>
+        </div>
+        <div class="install">
+          <div class="big" aria-hidden="true">📂</div>
+          <h3>2. Open the downloaded file</h3>
+          <p>When the download finishes, tap it — or open your Downloads folder and tap <strong>GbeseBook.apk</strong>.</p>
+        </div>
+        <div class="install">
+          <div class="big" aria-hidden="true">✅</div>
+          <h3>3. Allow install if asked</h3>
+          <p>Your phone may ask you to allow installing from your browser. Tap <strong>Allow</strong> — this is normal for apps downloaded outside Play Store.</p>
+        </div>
+        <div class="install">
+          <div class="big" aria-hidden="true">📒</div>
+          <h3>4. Tap Install &amp; open</h3>
+          <p>Tap <strong>Install</strong>, then open GbeseBook from your phone like any other app. Register with your WhatsApp number and start recording.</p>
+        </div>
+      </div>
+      <p class="iphone-note">🍎 Using an iPhone? Apple does not allow direct app downloads, so <a href="https://evansdevhq.github.io/gbesebook-app/">open GbeseBook in your browser</a> instead — then tap Share → “Add to Home Screen” to keep it on your phone.</p>
+      <div class="cta-row" style="margin:26px 0 0">
+        <a class="btn btn-download" href="https://evansdevhq.github.io/gbesebook-app/GbeseBook.apk" download>⬇ Download GbeseBook App — free</a>
+        <a class="btn btn-wa" href="https://wa.me/2349039950429?text=Hello%2C%20I%20am%20testing%20GbeseBook%20and%20I%20need%20help%20%2F%20I%20have%20feedback.">
+          <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          WhatsApp us for help / feedback
+        </a>
+      </div>
+      <p style="margin:6px 0 0"><a class="browser-link" href="https://evansdevhq.github.io/gbesebook-app/">No download? Open GbeseBook in your browser →</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <h2>Questions traders ask</h2>
+      <p class="section-lede">Tap any question to see the answer.</p>
+
+      <details>
+        <summary>How do I download and install GbeseBook?</summary>
+        <p>Tap any yellow “Download GbeseBook App” button on this page — the app file (about 90KB) downloads directly to your Android phone. Open the downloaded file, allow install if your phone asks, then tap Install. GbeseBook will sit on your phone like WhatsApp or Opay. No Play Store needed.</p>
+      </details>
+      <details>
+        <summary>My phone is asking to “allow install” — is that normal?</summary>
+        <p>Yes, completely normal. Android shows that message for any app downloaded outside Play Store. Tap Allow, then Install, and GbeseBook opens like any other app. If you need help, message us on WhatsApp and we will guide you.</p>
+      </details>
+      <details>
+        <summary>I use an iPhone. Can I download the app?</summary>
+        <p>Apple does not allow direct app downloads on iPhone. Instead, <a href="https://evansdevhq.github.io/gbesebook-app/">open GbeseBook in your browser</a>, then tap Share → “Add to Home Screen” — it will work the same way, free for now.</p>
+      </details>
+      <details>
+        <summary>Is my record safe?</summary>
+        <p>Yes. Your book belongs to you alone — your customers and your amounts are private. GbeseBook also lets you download a backup copy of your whole book anytime, so you always hold your own records.</p>
+      </details>
+      <details>
+        <summary>What if my phone spoils or gets lost?</summary>
+        <p>That is why backup dey. Download your backup regularly and keep the copy somewhere safe — for example, send it to your own WhatsApp or email. With that backup, your records can be restored on a new phone instead of starting from zero like a lost notebook.</p>
+      </details>
+      <details>
+        <summary>Can customers see my book?</summary>
+        <p>No. Customers never see your book or anybody else's debt. A reminder only shows that one customer their own balance — nothing more.</p>
+      </details>
+      <details>
+        <summary>Do reminders send by themselves?</summary>
+        <p>GbeseBook prepares every due and overdue reminder automatically in the Reminder Centre — message written, balance correct. You tap once and it opens in WhatsApp for you to press Send. That way, nothing ever goes to a customer without you seeing it first.</p>
+      </details>
+      <details>
+        <summary>I am not good with phones. Can I use it?</summary>
+        <p>Yes. GbeseBook is made simple: big buttons, clear writing, and it works like the paper book you already know. We will also help you set it up and add your first customers.</p>
+      </details>
+      <details>
+        <summary>Is GbeseBook really free?</summary>
+        <p>Yes — completely free for now while traders test it. No payment, no card, and all features are open. Test-run it, use it for your real shop, and send us your feedback on WhatsApp so we can make it better for you.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <h2>Your money outside no suppose dey for memory.</h2>
+        <p>Put every debt inside GbeseBook, and let the reminders help you collect am. It is completely free for now — tap Download and the app comes straight to your phone.</p>
+        <div class="cta-row">
+          <a class="btn btn-download" href="https://evansdevhq.github.io/gbesebook-app/GbeseBook.apk" download>⬇ Download GbeseBook App — free</a>
+          <a class="btn btn-wa" href="https://wa.me/2349039950429?text=Hello%2C%20I%20am%20testing%20GbeseBook%20and%20I%20need%20help%20%2F%20I%20have%20feedback.">
+            <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            WhatsApp us for help / feedback
+          </a>
+        </div>
+        <p style="margin:10px 0 0"><a class="browser-link" href="https://evansdevhq.github.io/gbesebook-app/">No download? Open GbeseBook in your browser →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fname">GbeseBook — no debt forgotten.</p>
+    <p>Built by Evansdev</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-download" href="https://evansdevhq.github.io/gbesebook-app/GbeseBook.apk" download>⬇ Download GbeseBook App — free</a>
+</div>
+
+</body>
+</html>
